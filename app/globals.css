@@ -1,0 +1,305 @@
+:root {
+  --ink: #1a1a1a;
+  --paper: #fdfcf9;
+  --line: #d8d3c8;
+  --accent: #2f5d50;
+  --accent-soft: #e8efec;
+  --error: #b0413e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes hueDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes formRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 80px 20px 40px;
+  background: linear-gradient(120deg, #e53238aa, #0064d2aa, #f5af02aa, #86b817aa);
+  background-size: 400% 400%;
+  animation: hueDrift 6s ease-in-out infinite;
+  display: flex;
+  justify-content: center;
+}
+
+.listing-form {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(180deg, #ffffff, #fbfaf6);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px 32px 32px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 50px -20px rgba(20, 20, 20, 0.4),
+    0 8px 20px -10px rgba(20, 20, 20, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  animation: formRise 0.6s ease-out;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.listing-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #e53238, #0064d2, #f5af02, #86b817);
+  background-size: 300% 100%;
+  animation: hueDrift 6s ease-in-out infinite;
+}
+
+.listing-form:hover {
+  box-shadow:
+    0 30px 60px -18px rgba(0, 100, 210, 0.3),
+    0 12px 34px -12px rgba(229, 50, 56, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  transform: translateY(-3px);
+}
+
+.confirmation-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(180deg, #ffffff, #ffffff);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 32px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 50px -20px rgba(20, 20, 20, 0.4),
+    0 8px 20px -10px rgba(20, 20, 20, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  animation: formRise 0.6s ease-out;
+  text-align: center;
+}
+
+.confirmation-card h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.confirmation-card .subtitle {
+  margin: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  margin: 0 auto 16px;
+}
+
+.listing-form h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.subtitle {
+  color: #6b665c;
+  font-size: 14px;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 20px;
+}
+
+label:first-of-type {
+  margin-top: 0;
+}
+
+.hint {
+  font-weight: 400;
+  color: #6b665c;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='number'],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 1px 4px rgba(20, 20, 20, 0.08);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.upload-box:focus-within {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 4px rgba(20, 20, 20, 0.08), 0 0 0 4px var(--accent-soft);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.upload-box {
+  border: 1.5px dashed var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  background: linear-gradient(180deg, #fafaf8, #f2f1ec);
+  box-shadow: inset 0 2px 6px rgba(20, 20, 20, 0.06);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.upload-box:hover {
+  border-color: var(--accent);
+  box-shadow: inset 0 2px 6px rgba(20, 20, 20, 0.06), 0 10px 24px -14px rgba(0, 100, 210, 0.35);
+  transform: translateY(-2px);
+}
+
+.upload-box.has-image {
+  border-style: solid;
+  padding: 12px;
+}
+
+.upload-box input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-text {
+  font-size: 13px;
+  color: #6b665c;
+}
+
+.upload-box img {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.radio-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.radio-option {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  font-weight: 400;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.radio-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(20, 20, 20, 0.3);
+}
+
+.radio-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 8px 20px -12px rgba(47, 93, 80, 0.4);
+}
+
+.radio-option input {
+  margin: 0;
+}
+
+button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 12px;
+  background: linear-gradient(180deg, #386f60, var(--accent) 60%, #244a40);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -12px rgba(47, 93, 80, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 14px 30px -12px rgba(47, 93, 80, 0.6);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status.success {
+  color: var(--accent);
+}
